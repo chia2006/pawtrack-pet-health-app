@@ -2,13 +2,16 @@
 
 A full-stack web app for keeping track of your pets' care in one place: pet profiles, medications with reminders, meal plans, vet appointments and a health log, all summarised on a dashboard.
 
-Built as a seven-person team project for **CS353** at Maynooth University (2026), using Scrum, Jira and the university's GitLab. The full team codebase lives in the course's private GitLab repository, so this repo holds **my own design and prototype work** and a write-up of my contribution.
+Built as a seven-person team project for **CS353** at Maynooth University (2026), using Scrum, Jira and the university's GitLab.
+
+> **About this repo:** this is a showcase of **my share of the work** on a larger team project. The full app has a working Django backend built by my teammates, and the complete codebase lives in the course's private GitLab repository. This repo presents **my frontend and design work** (wireframes, prototype and selected React files) along with a write-up of my contribution. It isn't a runnable copy of the whole app.
 
 ## What's in this repo
 
 | Folder | Contents |
 | --- | --- |
 | [`prototype/`](prototype/) | My clickable HTML/CSS/JS prototype. Open `prototype/index.html` in a browser, no install needed. |
+| [`docs/wireframes/`](docs/wireframes/) | My Figma wireframes for all 10 screens (Landing/Log In, Dashboard, Add/Edit Pet, Pet Profile, Health Log, Medications, Add Medication + Reminder Settings, Notifications, Meal Plan, Settings), exported as PNGs. |
 | [`react-frontend-samples/`](react-frontend-samples/) | Selected React files I wrote for the app: Settings pages, Notifications page with timed reminders, search bar, toggle and empty-state components. These are excerpts from the team app and need the rest of it to run. |
 
 ## Tech stack

@@ -1,0 +1,71 @@
+.preferences__options {
+  border: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.preferences__options--compact {
+  grid-template-columns: repeat(2, minmax(0, 220px));
+}
+
+.preferences__options legend {
+  margin-bottom: 12px;
+}
+
+/* Each choice is a clickable box; the real radio button sits in the corner */
+.preferences__option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  cursor: pointer;
+}
+
+.preferences__option:has(input:checked) {
+  border-color: var(--teal);
+  background: var(--teal-light);
+}
+
+.preferences__option input {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  accent-color: var(--teal);
+}
+
+.preferences__option-label {
+  font-weight: 600;
+}
+
+/* Little preview of each theme. These colours are fixed on purpose,
+   so each preview looks the same whichever theme is active. */
+.preferences__swatch {
+  height: 44px;
+  border-radius: 6px;
+  border: 1px solid #e3e7e9;
+  margin-bottom: 6px;
+}
+
+.preferences__swatch--light {
+  background: linear-gradient(90deg, #ffffff 60%, #0f766e 60%);
+}
+
+.preferences__swatch--dark {
+  background: linear-gradient(90deg, #182024 60%, #2fb5a8 60%);
+  border-color: #2a353b;
+}
+
+.preferences__swatch--system {
+  background: linear-gradient(135deg, #ffffff 50%, #182024 50%);
+}
+
+@media (max-width: 700px) {
+  .preferences__options,
+  .preferences__options--compact {
+    grid-template-columns: 1fr;
+  }
+}

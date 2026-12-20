@@ -1,0 +1,87 @@
+/* Sub-menu on the left, the chosen section on the right */
+.settings-page {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: var(--spacing-lg);
+  align-items: start;
+}
+
+.settings-page__nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-sm);
+}
+
+.settings-page__nav a {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius-small);
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.settings-page__nav a svg {
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.settings-page__nav a:hover {
+  background: var(--page-bg);
+  text-decoration: none;
+}
+
+.settings-page__nav a.active {
+  background: var(--teal-light);
+  color: var(--teal);
+}
+
+.settings-page__nav-label {
+  display: block;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.settings-page__nav a.active .settings-page__nav-label {
+  color: var(--teal);
+}
+
+.settings-page__nav-hint {
+  display: block;
+  font-size: 12px;
+}
+
+.settings-page__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+/* A label + dropdown inside a settings card */
+.settings-inline-field {
+  max-width: 260px;
+  margin: var(--spacing-md) 0 0;
+}
+
+/* Narrow screens: the sub-menu becomes a row above the content, wrapping
+   onto a second line on phones so no tab is hidden */
+@media (max-width: 1100px) {
+  .settings-page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .settings-page__nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .settings-page__nav a {
+    white-space: nowrap;
+  }
+
+  .settings-page__nav-hint {
+    display: none;
+  }
+}

@@ -1,0 +1,92 @@
+.search-bar {
+  position: relative;
+}
+
+.search-bar__box {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  width: 210px;
+  height: 36px;
+  padding: 0 10px;
+  background: var(--page-bg);
+  border: 1px solid transparent;
+  border-radius: var(--radius-small);
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.search-bar__box:focus-within {
+  border-color: var(--teal);
+  background: var(--card-bg);
+}
+
+.search-bar__box input {
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 12px;
+  width: 100%;
+  outline: none;
+}
+
+.search-bar__list {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 20;
+  width: 280px;
+  margin: 0;
+  padding: var(--spacing-xs);
+  list-style: none;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  box-shadow: 0 8px 24px rgba(15, 23, 27, 0.12);
+}
+
+.search-bar__option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.search-bar__option svg {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.search-bar__option--active {
+  background: var(--teal-light);
+}
+
+.search-bar__option--active svg {
+  color: var(--teal);
+}
+
+.search-bar__label {
+  flex: 1;
+}
+
+.search-bar__label mark {
+  background: none;
+  color: var(--teal);
+  font-weight: 700;
+}
+
+.search-bar__section {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.search-bar__empty {
+  padding: 10px;
+  color: var(--text-muted);
+  font-size: 12px;
+}

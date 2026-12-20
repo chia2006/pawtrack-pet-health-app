@@ -1,0 +1,29 @@
+/* Keep the password form from stretching too wide */
+.account__narrow {
+  max-width: 420px;
+}
+
+/* Text on the left, button on the right */
+.account__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+}
+
+.account__row h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.account__danger {
+  border-color: var(--danger-border);
+}
+
+@media (max-width: 600px) {
+  .account__row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -1,0 +1,721 @@
+/* =========================================================
+   PawTrack – shared stylesheet
+   Every page links to this one file, so a change here
+   (e.g. the main colour) updates the whole prototype.
+   ========================================================= */
+
+
+/* ---------- 1. Colours and sizes (design tokens) ----------
+   These are CSS variables. Use them like: color: var(--teal);
+   Change a value here and it changes everywhere it is used. */
+:root {
+  --teal: #0F766E;          /* main brand colour: buttons, active links */
+  --teal-dark: #0B5C56;     /* button colour when hovered */
+  --teal-light: #E7F2F0;    /* light teal backgrounds: active nav, tags */
+
+  --page-bg: #F5F6F8;       /* grey page background */
+  --card-bg: #FFFFFF;       /* white cards */
+  --border: #E3E7E9;        /* thin lines around cards and inputs */
+
+  --text: #263238;          /* main text */
+  --text-muted: #69737A;    /* secondary text */
+  --text-light: #929BA0;    /* hints and small print */
+
+  --radius-card: 12px;      /* rounded corners on cards */
+  --radius-small: 8px;      /* rounded corners on buttons and inputs */
+  --sidebar-width: 240px;
+}
+
+
+/* ---------- 2. Basic page setup ---------- */
+* {
+  box-sizing: border-box;   /* padding is included in an element's width */
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--page-bg);
+}
+
+a {
+  color: var(--teal);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Small grey helper text, used all over the app */
+.muted {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+
+/* ---------- 3. Logo ---------- */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.logo:hover {
+  text-decoration: none;
+}
+
+/* The teal square with the paw inside */
+.logo-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: var(--teal);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* ---------- 4. Buttons ---------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: var(--radius-small);
+  border: 1px solid var(--border);
+  background: white;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--page-bg);
+  text-decoration: none;
+}
+
+/* Teal "main action" button, e.g. "Log in" */
+.button-primary {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: white;
+}
+
+.button-primary:hover {
+  background: var(--teal-dark);
+}
+
+/* Smaller button, e.g. "Mark as given" */
+.button-small {
+  height: 32px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+/* Button that stretches across its container */
+.button-full {
+  width: 100%;
+}
+
+
+/* ---------- 5. Form fields ---------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.field label {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.field input {
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text);
+}
+
+/* Teal outline when you click into a field */
+.field input:focus {
+  outline: 2px solid var(--teal-light);
+  border-color: var(--teal);
+}
+
+
+/* ---------- 6. Cards and tags ---------- */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(24, 37, 43, 0.03);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.card-header h2 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.card-header a {
+  font-size: 13px;
+}
+
+/* Small rounded label, e.g. "Given at 8:02 AM" */
+.tag {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--teal-light);
+  color: var(--teal);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+
+/* =========================================================
+   LOG IN PAGE (index.html)
+   ========================================================= */
+
+/* The page is split into two halves side by side */
+.login-page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+
+/* Left half: logo, headline and picture */
+.login-intro {
+  padding: 48px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.eyebrow {
+  color: var(--teal);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-top: 40px;
+}
+
+.login-intro h1 {
+  font-size: 48px;
+  line-height: 1.3;
+  margin-top: -16px;
+}
+
+.login-intro .lead {
+  font-size: 18px;
+  color: var(--text-muted);
+  max-width: 560px;
+}
+
+/* Grey box where an illustration will go later */
+.image-placeholder {
+  height: 250px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: #EEF1F2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+/* The three small features under the picture */
+.feature-list {
+  display: flex;
+  gap: 60px;
+  list-style: none;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.feature-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--text);
+}
+
+.feature-list svg {
+  color: var(--teal);
+}
+
+/* Right half: white background with the form card in the middle */
+.login-form-side {
+  background: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.login-card {
+  width: 440px;
+  padding: 32px;
+}
+
+/* "Log In" / "Sign Up" switch at the top of the card */
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--page-bg);
+  border-radius: var(--radius-small);
+  padding: 4px;
+  margin-bottom: 28px;
+}
+
+.tabs a {
+  text-align: center;
+  padding: 8px;
+  border-radius: 6px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.tabs a:hover {
+  text-decoration: none;
+}
+
+.tabs a.active {
+  background: white;
+  color: var(--teal);
+  font-weight: 600;
+}
+
+.login-card h2 {
+  font-size: 28px;
+  margin-bottom: 6px;
+}
+
+.login-card .muted {
+  margin-bottom: 24px;
+}
+
+.forgot-link {
+  display: block;
+  text-align: right;
+  font-size: 12px;
+  margin: -6px 0 20px;
+}
+
+.login-card hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 24px 0 16px;
+}
+
+.signup-prompt {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+
+/* =========================================================
+   APP LAYOUT: sidebar + top bar (used by signed-in pages)
+   ========================================================= */
+
+/* Two columns: fixed-width sidebar, then everything else */
+.app {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) 1fr;
+  min-height: 100vh;
+}
+
+/* ----- Sidebar ----- */
+.sidebar {
+  background: white;
+  border-right: 1px solid var(--border);
+  padding: 30px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--radius-small);
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.nav a:hover {
+  background: var(--page-bg);
+  text-decoration: none;
+}
+
+/* The page you're currently on is highlighted in teal */
+.nav a.active {
+  background: var(--teal-light);
+  color: var(--teal);
+  font-weight: 600;
+}
+
+/* Logged-in user at the bottom of the sidebar */
+.sidebar-user {
+  margin-top: auto;         /* pushes this to the bottom */
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+  font-weight: 400;
+}
+
+.sidebar-user:hover {
+  text-decoration: none;
+}
+
+.sidebar-user strong {
+  display: block;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--page-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+/* ----- Top bar ----- */
+.topbar {
+  height: 64px;
+  background: white;
+  border-bottom: 1px solid var(--border);
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.topbar h1 {
+  font-size: 28px;
+  font-weight: 600;
+  margin-right: auto;       /* pushes everything else to the right */
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 210px;
+  height: 36px;
+  padding: 0 10px;
+  background: var(--page-bg);
+  border-radius: var(--radius-small);
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.search input {
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 12px;
+  width: 100%;
+  outline: none;
+}
+
+/* Bell icon with a small dot for unread notifications */
+.icon-button {
+  position: relative;
+  color: var(--text-muted);
+  display: flex;
+}
+
+.unread-dot {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--teal);
+}
+
+.pet-switcher {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+}
+
+/* ----- Main content area ----- */
+.content {
+  padding: 28px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+
+/* =========================================================
+   DASHBOARD PAGE (dashboard.html)
+   ========================================================= */
+
+.welcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.welcome h2 {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+/* ----- Row of pet cards ----- */
+.pet-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 176px;
+  gap: 24px;
+}
+
+.pet-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--text);
+  font-weight: 400;
+}
+
+.pet-card:hover {
+  border-color: var(--teal);
+  text-decoration: none;
+}
+
+.pet-photo {
+  width: 64px;
+  height: 64px;
+  border-radius: 10px;
+  background: #EEF1F2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.pet-card h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.pet-card .chevron {
+  margin-left: auto;
+  color: var(--text-muted);
+}
+
+/* Dashed "Add pet" box */
+.add-pet {
+  border: 1.5px dashed var(--border);
+  border-radius: var(--radius-card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.add-pet:hover {
+  border-color: var(--teal);
+  background: white;
+  text-decoration: none;
+}
+
+/* ----- Three cards: medications, meals, upcoming ----- */
+.three-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* One scheduled dose in "Today's medications" */
+.dose {
+  display: flex;
+  gap: 10px;
+  padding-bottom: 16px;
+}
+
+.dose + .dose {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+
+.dose input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  accent-color: var(--teal);
+  cursor: pointer;
+}
+
+/* A dose that's been given: the checkbox stays teal but can't be clicked */
+.dose input.locked {
+  pointer-events: none;
+}
+
+.dose-details {
+  flex: 1;
+}
+
+.dose-title {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+}
+
+.dose-title span {
+  font-weight: 400;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.dose .muted {
+  margin: 4px 0 10px;
+}
+
+/* One meal in "Today's meals" */
+.meal {
+  margin-bottom: 18px;
+}
+
+.meal-title {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.meal-title span {
+  font-weight: 400;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+/* One item in "Upcoming" */
+.upcoming-item {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.upcoming-item svg {
+  color: var(--teal);
+  flex-shrink: 0;
+}
+
+.upcoming-item strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.upcoming-item .small {
+  color: var(--text-light);
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+/* ----- Weight chart ----- */
+.chart {
+  width: 100%;
+  height: 120px;
+  display: block;
+}
+
+.chart-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+
+
+/* =========================================================
+   404 PAGE (404.html)
+   ========================================================= */
+.not-found {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  text-align: center;
+  padding: 24px;
+}
+
+.not-found .big-number {
+  font-size: 96px;
+  font-weight: 700;
+  color: var(--teal);
+  line-height: 1;
+}
+
+.not-found h1 {
+  font-size: 28px;
+}
+
+.not-found p {
+  max-width: 420px;
+}
+
+.not-found .buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
